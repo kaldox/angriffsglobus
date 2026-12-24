@@ -1,0 +1,3 @@
+# Für die Tests. Die Prüfsummen stehen in requirements-test.txt.
+-r requirements.in
+pytest

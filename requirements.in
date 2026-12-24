@@ -1,0 +1,5 @@
+# Direkt gebrauchte Pakete. Die Prüfsummen und alles, was sie selbst brauchen, stehen in requirements.txt.
+httpx
+maxminddb
+starlette
+uvicorn

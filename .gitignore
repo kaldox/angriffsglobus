@@ -1,0 +1,25 @@
+# Bleibt auf dem eigenen Rechner und kommt nie ins Repo
+ortsdaten/*
+stand/*
+geheim/*
+!ortsdaten/.gitkeep
+!stand/.gitkeep
+!geheim/.gitkeep
+.env
+docker-compose.override.yml
+*token*.txt
+*.mmdb
+protokoll.txt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# System und Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

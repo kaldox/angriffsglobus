@@ -1,0 +1,23 @@
+# Dependabot schlägt neue Fassungen vor, jede Woche in einem gemeinsamen Pull Request je Bereich.
+# Sieben Tage Abstand: Wird eine Fassung untergeschoben, fällt das meistens in den ersten Tagen auf. Sicherheits-Updates kommen sofort.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups:
+      python: {patterns: ["*"]}
+    commit-message: {prefix: build}
+  - package-ecosystem: docker
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    commit-message: {prefix: build}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups:
+      actions: {patterns: ["*"]}
+    commit-message: {prefix: ci}

@@ -1,0 +1,7 @@
+# Nur das hier geht ins Image. Ortsdaten, Stand und vor allem der Token bleiben draussen.
+*
+!requirements.txt
+!app.py
+!quellen.py
+!sensor.py
+!static

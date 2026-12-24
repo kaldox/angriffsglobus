@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a1016">
+  <title>Angriffsglobus</title>
+  <link rel="icon" href="symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="schrift/b612-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+<svg class="weg" aria-hidden="true">
+  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z"/></symbol>
+  <symbol id="i-drehen" viewBox="0 0 20 20"><path d="M16.5 8A7 7 0 0 0 4 6M3.5 12A7 7 0 0 0 16 14M4 2.5V6h3.5M16 17.5V14h-3.5"/></symbol>
+  <symbol id="i-drehaus" viewBox="0 0 20 20"><path d="M16.5 8A7 7 0 0 0 10.6 3M3.5 12A7 7 0 0 0 9.4 17M6 4.3A7 7 0 0 0 4 6M4 2.5V6h3.5M14 15.7a7 7 0 0 0 2-1.7M16 17.5V14h-3.5M3 17L17 3"/></symbol>
+  <symbol id="i-bewegt" viewBox="0 0 20 20"><circle cx="12.8" cy="10" r="4.4"/><path d="M2.5 6h5M1.5 10h4M2.5 14h5"/></symbol>
+  <symbol id="i-ruhig" viewBox="0 0 20 20"><path d="M9.2 12.5a4.4 4.4 0 0 1 6.1-6.1M16.5 7.7a4.4 4.4 0 0 1-6 6M2.5 6h5M1.5 10h4M2.5 14h2M3 17L17 3"/></symbol>
+  <symbol id="i-saeulen" viewBox="0 0 20 20"><path d="M4.5 17v-5M8.5 17V5M12.5 17v-7M16.5 17V8"/></symbol>
+  <symbol id="i-saeulenaus" viewBox="0 0 20 20"><path d="M4.5 17v-5M8.5 17v-4M8.5 9V5M12.5 17v-1M16.5 10V8M3 17L17 3"/></symbol>
+  <symbol id="i-ziel" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5"/><path d="M10 2v4M10 14v4M2 10h4M14 10h4"/></symbol>
+  <symbol id="i-voll" viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6v.2"/></symbol>
+  <symbol id="i-zu" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-zurueck" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></symbol>
+  <symbol id="i-achtung" viewBox="0 0 20 20"><path d="M10 3l8 14H2zM10 8v4M10 14.4v.2"/></symbol>
+  <symbol id="i-wieder" viewBox="0 0 20 20"><path d="M16.2 11.5a6.4 6.4 0 1 1-1.6-5.8M15.5 2.5v4h-4"/></symbol>
+  <symbol id="i-klappe" viewBox="0 0 20 20"><path d="M5.5 8l4.5 4.5L14.5 8"/></symbol>
+  <symbol id="i-karte" viewBox="0 0 20 20"><path d="M2.5 5.2l5-2 5 2 5-2v11.6l-5 2-5-2-5 2zM7.5 3.2v11.6M12.5 5.2v11.6"/></symbol>
+  <symbol id="i-kugel" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.3"/><path d="M2.7 10h14.6M10 2.7c4.4 4.6 4.4 10 0 14.6M10 2.7c-4.4 4.6-4.4 10 0 14.6"/></symbol>
+  <symbol id="i-mitflug" viewBox="0 0 20 20"><path d="M17.5 2.5L2.5 8l6 3.5 3.5 6zM17.5 2.5l-9 9"/></symbol>
+  <symbol id="i-ton" viewBox="0 0 20 20"><path d="M3 7.8v4.4h2.8L10 15.8V4.2L5.8 7.8zM12.8 7.4a3.8 3.8 0 0 1 0 5.2M15 5a7.2 7.2 0 0 1 0 10"/></symbol>
+  <symbol id="i-tonaus" viewBox="0 0 20 20"><path d="M3 7.8v4.4h2.8L10 15.8V4.2L5.8 7.8zM13 8l4 4M17 8l-4 4"/></symbol>
+  <symbol id="i-nurglobus" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="10" cy="10" r="3.6"/></symbol>
+</svg>
+
+<main>
+  <section id="buehne" aria-label="Globus">
+    <canvas id="globus" role="img" tabindex="0" aria-label="3D-Globus: Säulen zeigen, woher Angriffe gemeldet wurden. Alle Zahlen stehen auch in den Listen daneben."></canvas>
+    <div id="namen" aria-hidden="true"></div>
+    <div id="schilder" aria-hidden="true"></div>
+    <div id="ecke">
+      <p id="moduskurz"></p>
+      <p id="mitzaehler" class="zaehler" hidden><b></b> <span>Angriffe, seit du zuschaust</span></p>
+      <p id="rundflug" hidden></p>
+      <button type="button" id="landkurz" hidden></button>
+      <button type="button" id="kontinentkurz" hidden></button>
+      <button type="button" id="artkurz" hidden></button>
+    </div>
+    <p id="kein3d" hidden>Dieser Browser zeigt kein 3D (WebGL 2 fehlt oder ist abgeschaltet). Die Listen funktionieren trotzdem.</p>
+  </section>
+
+  <header id="kopf">
+    <h1>Angriffsglobus</h1>
+    <p id="gesamt"><strong>–</strong> <span>Angreifer in den letzten 48 Stunden</span></p>
+    <p id="stunde"></p>
+    <p id="welt" class="klein"></p>
+    <p id="zaehler" class="zaehler klein" hidden title="Hochgerechnet aus den Minutenzahlen der Telekom"><b></b> <span>davon, seit du zuschaust</span></p>
+    <figure id="tagesverlauf" hidden>
+      <svg id="tv-bild" viewBox="0 0 288 40" preserveAspectRatio="none" role="img" aria-label="Angriffe pro Minute, letzte 24 Stunden">
+        <path id="tv-null" d="M0 39.5H288"/>
+        <path id="tv-linie"/>
+        <path id="tv-zeiger" d="M0 0V40" hidden/>
+      </svg>
+      <figcaption class="klein"><span>vor 24 h</span><span id="tv-spitze"></span><span>jetzt</span></figcaption>
+    </figure>
+  </header>
+
+  <section id="links" aria-label="Arten und Herkunft">
+    <label id="wo">Kontinent <span><select id="kontinent"></select><svg aria-hidden="true"><use href="#i-klappe"/></svg></span></label>
+    <div id="arten" role="group" aria-label="Angriffsart ein- und ausblenden"></div>
+
+    <div id="rang">
+      <div class="reiter" role="group" aria-label="Rangliste">
+        <button type="button" id="r-land" aria-pressed="true">Länder</button>
+        <button type="button" id="r-netz" aria-pressed="false">Netze</button>
+        <button type="button" id="r-ziele" aria-pressed="false">Ziele</button>
+        <button type="button" id="r-arten" aria-pressed="false">Arten</button>
+      </div>
+      <p id="rang-hinweis" class="klein"></p>
+      <ol id="rangliste"></ol>
+    </div>
+
+    <div id="land" hidden>
+      <button type="button" id="land-zu" class="text"><svg aria-hidden="true"><use href="#i-zurueck"/></svg>Alle Länder</button>
+      <h2 id="land-name"></h2>
+      <p id="land-zahl" aria-live="polite"></p>
+      <div id="land-mehr"></div>
+    </div>
+  </section>
+
+  <section id="rechts" aria-label="Schweiz, Meldungen, Ports und Lücken">
+    <div id="heimat">
+      <div class="titelzeile">
+        <h2><span id="heimat-name">Schweiz</span>, <span id="heimat-spanne">letzte Stunde</span></h2>
+        <button type="button" id="heimat-zeigen" class="text" aria-label="Schweiz auf dem Globus zeigen"><svg aria-hidden="true"><use href="#i-ziel"/></svg><span>Zeigen</span></button>
+      </div>
+      <ul id="heimat-zahlen" class="paare"></ul>
+      <p id="heimat-mehr" class="klein"></p>
+    </div>
+    <div id="meldungen">
+      <div class="titelzeile">
+        <h2 id="meldungen-titel">Gemeldet</h2>
+        <button type="button" id="art-weg" class="knopf klein-knopf" hidden title="Alle Arten zeigen (Esc)"><svg aria-hidden="true"><use href="#i-zu"/></svg></button>
+      </div>
+      <ol id="ticker"></ol>
+    </div>
+    <div id="ports">
+      <div class="reiter" role="group" aria-label="Was heute gesucht wird">
+        <button type="button" id="p-ports" aria-pressed="true">Ports</button>
+        <button type="button" id="p-pfade" aria-pressed="false">Web-Pfade</button>
+        <button type="button" id="p-ssh" aria-pressed="false">SSH</button>
+        <span class="einheit">Zugriffe</span>
+      </div>
+      <ol id="portliste"></ol>
+      <p id="verlauf" class="klein"></p>
+    </div>
+    <div id="luecken">
+      <div class="reiter" role="group" aria-label="Lücken">
+        <h2>Lücken</h2>
+        <button type="button" id="l-erkannt" aria-pressed="true">Erkannt</button>
+        <button type="button" id="l-ausgenutzt" aria-pressed="false">Ausgenutzt</button>
+        <button type="button" id="l-neu" aria-pressed="false">Neu</button>
+      </div>
+      <ol id="kevliste"></ol>
+      <p id="kevzahl" class="klein"></p>
+    </div>
+  </section>
+
+  <div id="mitflug" hidden>
+    <p id="mf-weg" aria-live="polite"></p>
+    <p id="mf-was"></p>
+    <p id="mf-rest" aria-hidden="true"></p>
+  </div>
+
+  <section id="steuerung" aria-label="Wiedergabe">
+    <div class="zeile">
+      <div class="wahl" role="group" aria-label="Wiedergabeart">
+        <button type="button" id="m-live" aria-pressed="false">Live</button>
+        <button type="button" id="m-raffer" aria-pressed="true">Zeitraffer</button>
+      </div>
+      <button type="button" id="pause" class="knopf" aria-pressed="false" aria-label="Anhalten" title="Anhalten (Leertaste)"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <div id="strecke">
+        <span id="t-von" class="zeit"></span>
+        <input type="range" id="zeit" min="0" max="3600" step="10" value="0" aria-label="Zeitpunkt in der letzten Stunde">
+        <span id="t-bis" class="zeit"></span>
+      </div>
+      <p id="verzug" hidden></p>
+      <div class="knoepfe">
+        <button type="button" id="karte" class="knopf" aria-pressed="false" aria-label="Flache Karte" title="Flache Karte (W)"><svg aria-hidden="true"><use href="#i-karte"/></svg></button>
+        <button type="button" id="mitfliegen" class="knopf" aria-label="Mit einem Angriff mitfliegen" title="Mit einem Angriff mitfliegen (M)"><svg aria-hidden="true"><use href="#i-mitflug"/></svg></button>
+        <button type="button" id="ton" class="knopf" aria-pressed="false" aria-label="Ton" title="Ton ein/aus (T)"><svg aria-hidden="true"><use href="#i-tonaus"/></svg></button>
+        <button type="button" id="drehen" class="knopf" aria-pressed="true" aria-label="Globus drehen" title="Drehung ein/aus (D)"><svg aria-hidden="true"><use href="#i-drehen"/></svg></button>
+        <button type="button" id="ruhig" class="knopf" aria-pressed="false" aria-label="Weniger Bewegung" title="Weniger Bewegung ein/aus (B)"><svg aria-hidden="true"><use href="#i-bewegt"/></svg></button>
+        <button type="button" id="saeulen" class="knopf" aria-pressed="true" aria-label="Säulen zeigen" title="Säulen ein/aus (S)"><svg aria-hidden="true"><use href="#i-saeulen"/></svg></button>
+        <button type="button" id="nurglobus" class="knopf" aria-pressed="false" aria-label="Nur den Globus zeigen" title="Nur Globus ein/aus (K)"><svg aria-hidden="true"><use href="#i-nurglobus"/></svg></button>
+        <button type="button" id="voll" class="knopf" aria-label="Vollbild" title="Vollbild (F)"><svg aria-hidden="true"><use href="#i-voll"/></svg></button>
+        <button type="button" id="hilfe" class="knopf" aria-label="Erklärung und Quellen" title="Erklärung und Quellen (?)"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+      </div>
+    </div>
+    <div id="legenden">
+      <ul id="farben" aria-label="Farben: Angriffsart"></ul>
+      <ul id="ehrlich" aria-label="Was die Bögen bedeuten">
+        <li><svg viewBox="0 0 76 10" aria-hidden="true"><path d="M1 5h62"/><circle cx="69.5" cy="5" r="3.5"/></svg><span>Ziel echt: Sensoren der Telekom<!--voll--><span id="legendesensor" hidden>, dein Sensor</span><!--/voll--></span></li>
+        <li><svg viewBox="0 0 76 10" aria-hidden="true"><path d="M1 5h34"/><path class="striche" d="M40 5h35"/></svg>Ziel unbekannt, nur die Herkunft ist echt</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="fuss">
+    <span id="lagestatus" aria-live="polite"></span>
+    <span>Daten: <a href="https://www.sicherheitstacho.eu/" target="_blank" rel="noopener noreferrer">Sicherheitstacho der Telekom</a>,
+      <a href="https://www.blocklist.de/" target="_blank" rel="noopener noreferrer">blocklist.de</a>,<!--voll-->
+      <a href="https://dataplane.org/" target="_blank" rel="noopener noreferrer">dataplane.org</a>,<!--/voll-->
+      <a href="https://isc.sans.edu/" target="_blank" rel="noopener noreferrer">SANS ISC</a><span class="fuer-listen">,
+      <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA</a>,
+      <a href="https://www.first.org/epss/" target="_blank" rel="noopener noreferrer">FIRST</a>,
+      <a href="https://vulnerability.circl.lu/" target="_blank" rel="noopener noreferrer">CIRCL</a><!--voll-->,
+      <a href="https://www.ransomware.live/" target="_blank" rel="noopener noreferrer">Ransomware.live</a><span id="fuss-radar" hidden>,
+      <a href="https://radar.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Radar</a></span><!--/voll--></span>.
+      <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></span>
+  </footer>
+</main>
+
+<div id="tipp" role="tooltip" hidden></div>
+
+<dialog id="info" aria-labelledby="info-titel">
+  <div>
+    <button type="button" id="info-zu" class="knopf" aria-label="Schliessen"><svg aria-hidden="true"><use href="#i-zu"/></svg></button>
+    <h2 id="info-titel">Was zeigt der Globus?</h2><!--freunde:
+    <p><b>Für Freunde:</b> Das hier ist privat gezeigt, nicht für die Öffentlichkeit: Bitte gib den Link nicht weiter.
+      Internet-Adressen sind gekürzt, am Ende steht «x» oder «…».</p>-->
+    <p><b>Bögen mit Einschlag:</b> Hier ist auch das Ziel echt. Die Telekom und ihre Partner betreiben weltweit Lockvogel-Server
+      (Honeypots) und veröffentlichen jeden Angriff darauf mit Herkunfts- und Zielland, rund zwei Minuten später.<!--voll--> Dazu kommt
+      dein eigener Sensor, wenn er läuft.<!--/voll--></p>
+    <p><b>Bögen, die sich auflösen:</b> Adressen, die Serverbetreiber in der letzten Stunde an blocklist.de gemeldet haben<!--voll-->, und
+      Logins auf die Fallen von dataplane.org<!--/voll-->. Die Herkunft ist echt, wen sie angegriffen haben, steht nicht dabei. Diese Bögen
+      laufen darum zu einem grossen Internetknoten und lösen sich unterwegs auf. Den genauen Zeitpunkt nennt blocklist.de
+      nicht, er ist über das Abruffenster verteilt.</p>
+    <p><b>Graue Bögen:</b> die 100 fleissigsten Scanner laut SANS. Sie klopfen den ganzen Tag das Internet ab. Wann ein
+      grauer Bogen startet, ist zufällig gewählt.</p>
+    <p><b>Säulen:</b> Von hier kamen in den letzten 48 Stunden Angriffe, gemeldet an blocklist.de<!--voll--> und dataplane.org<!--/voll-->. Je höher,
+      desto mehr verschiedene Adressen. Die Höhe wächst gedämpft, sonst sähe man nur die grössten Orte. Die Farbe zeigt die
+      häufigste Angriffsart. Der Knopf mit den Balken unten (Taste S) blendet sie aus.</p>
+    <p><b>Einschläge:</b> Trifft ein Angriff mit echtem Ziel ein, leuchtet das getroffene Land in der Farbe der Angriffsart auf.
+      Die Schweiz <!--voll-->und dein Sensor bekommen<!--/voll--><!--freunde:bekommt--> eine grössere Druckwelle, eine Lichtsäule und ein Schild. Hinter jedem Angriff
+      glimmt die Bahn noch etwas nach. Fliegen viele vom oder zum selben Ort, ist jeder einzelne schwächer gezeichnet,
+      sonst wäre dort nur noch ein weisser Fleck.</p>
+    <p><b>Mitfliegen:</b> Der Papierflieger unten (Taste M) setzt dich hinter einen echten Angriff der letzten Stunde, vom
+      Start bis zum Einschlag. Jeder zweite geht in die Schweiz, wenn es einen gab. Es ist eine Wiederholung in Zeitlupe:
+      In Wirklichkeit ist ein Datenpaket nach Sekundenbruchteilen am Ziel, und es reist durch Kabel, nicht durchs All.
+      In der Liste rechts hat jede Meldung der Telekom ihren eigenen Papierflieger: Zeig mit der Maus darauf, dann steht die
+      Liste still. Ein Klick auf den Globus oder Esc steigt aus.</p>
+    <p><b>Flache Karte:</b> Der Knopf mit der Karte unten (Taste W) rollt den Globus auf und wieder zu. So siehst du alle
+      Länder auf einmal. Bahnen, die über den Kartenrand laufen, kommen auf der anderen Seite wieder herein.</p>
+    <p><b>Ton:</b> Der Lautsprecher unten (Taste T) macht jeden Einschlag hörbar. Die Klangfarbe zeigt die Angriffsart, die
+      Tonhöhe den Ort: Westen tief, Osten hoch. Schläge auf die Schweiz haben Bass. Browser erlauben Ton erst nach einem
+      Klick oder Tastendruck auf der Seite.</p>
+    <p><b>Nur Globus:</b> Der Knopf mit dem Rahmen unten (Taste K) blendet die Spalten aus, etwa für einen zweiten Bildschirm.
+      Ruht die Maus, verschwinden auch die Knöpfe. Esc holt die Spalten zurück. Die Adresse endet dann auf «?nur-globus»:
+      Als Lesezeichen startet der Globus gleich so, auch auf einem Bildschirm ohne Tastatur.</p>
+    <p><b>Rundflug:</b> In der Ansicht «Nur Globus» fliegt die Kamera alle drei Minuten zu einem Land, aus dem gerade
+      besonders viele Angriffe mit echtem Ziel kommen. Damit es nicht immer dasselbe ist, wechselt sie zwischen den drei
+      aktivsten. Nach 20 Sekunden geht es zurück in die Schweiz. Jedes zweite Mal fliegt sie stattdessen mit einem Angriff mit.
+      Jede Bewegung der Maus und jede Taste unterbricht den Rundflug für eine Minute, Esc beendet einen laufenden Halt. Ist
+      die Drehung aus (Taste D) oder «weniger Bewegung» an (Taste B), ruht auch der Rundflug.</p>
+    <p><b>Weniger Bewegung:</b> Der Knopf mit dem Ball unten (Taste B) macht den Globus ruhig: Er dreht sich nicht mehr, die
+      Kamera springt statt zu fliegen, Einschläge blitzen nicht auf, und Bögen blenden nur noch ein und aus. Alle Zahlen
+      bleiben gleich. Ohne eigene Wahl gilt die Einstellung deines Systems.</p>
+    <p><b>Live und Zeitraffer:</b> Live zeigt jede Meldung in ihrem echten Takt, nur verzögert. Damit trotzdem viel zu sehen
+      ist, bleiben die Bögen dort länger stehen. Der Zeitraffer spielt die letzte Stunde in 45 Sekunden ab, bei sehr vielen
+      Meldungen eine zufällige Auswahl.</p>
+    <p><b>Schweiz:</b> Die Telekom und ihre Partner haben auch in der Schweiz Lockvogel-Server. Darum gibt es echte Angriffe
+      auf Ziele hier. «Gemeldete Angreifer von hier» sind Adressen in der Schweiz, die an blocklist.de gemeldet wurden. Die
+      Telekom liefert keine Vergangenheit: War der Globus länger zu, zählt er erst ab dem Öffnen, und die Überschrift sagt,
+      wie viele Minuten es schon sind.</p>
+    <p><b>Ziele und Arten:</b> Diese Reiter links zählen nur Angriffe mit echtem Ziel. «Ziele» sind die Länder, in denen
+      die angegriffenen Sensoren der Telekom stehen. Viele Angriffe auf ein Land heissen darum vor allem: Dort stehen viele
+      Sensoren. «Arten» zeigt, welche Dienste die Angreifer ansprechen. Ein Klick auf eine Art zeigt nur noch ihre Bögen
+      und Meldungen, Esc hebt das wieder auf.</p>
+    <p><b>Kontinent:</b> Die Auswahl links zeigt nur noch einen Erdteil: seine Länder und Säulen, dazu alle Bögen und
+      Meldungen, die von dort kommen oder dort einschlagen. Eingeteilt ist wie bei der UNO: Russland zählt zu Europa, die
+      Türkei zu Asien, Mittelamerika und die Karibik zu Nordamerika. Weltweit bleiben die grosse Zahl oben mit ihrem Verlauf,
+      die Netze, die Ports und die Lücken. Esc hebt die Auswahl wieder auf.</p>
+    <p><b>Wiederholungstäter</b> <svg class="im-text" aria-hidden="true"><use href="#i-wieder"/></svg>: Adressen, die laut
+      blocklist.de seit über zwei Monaten angreifen, mit über 5000 gemeldeten Angriffen.<!--voll--> Klopft eine Adresse bei deinem
+      Sensor an, die blocklist.de oder dataplane.org schon kennen, steht das in der Meldung.<!--/voll--></p>
+    <p><b>Lücken:</b> «Erkannt» vergleicht die Anfragen an die Sensoren mit den Mustern bekannter Angriffe. Passt eines,
+      steht die Lücke dabei, auf die es zielt. Das ist ein starker Hinweis, kein Beweis: Ob das Ziel verwundbar war und ob
+      der Angriff gelang, weiss niemand. «Ausgenutzt» sind Lücken, die Lockvogel-Server von OffSeq und Shadowserver in den
+      letzten 7 Tagen angegriffen sahen, gesammelt von CIRCL. «Neu» sind die Lücken, die die US-Behörde CISA zuletzt in
+      ihren Katalog ausgenutzter Lücken (KEV) aufgenommen hat. EPSS schätzt, wie wahrscheinlich eine Lücke in den
+      nächsten 30 Tagen ausgenutzt wird.</p>
+    <p><b>Web-Pfade und SSH:</b> Was SANS heute neu oder auffällig häufig sieht: aufgerufene Pfade auf Webservern und Namen
+      aus SSH-Zugriffen, etwa Benutzer- oder Dateinamen. Pfade, die sich nur in Zufallszeichen unterscheiden, sind
+      zusammengefasst.</p>
+    <p><b>Tagesverlauf:</b> Die Linie oben links zeigt, wie viele Angriffe pro Minute die Telekom in den letzten 24 Stunden
+      gezählt hat. Der Globus sammelt die Werte selbst, solange sein Server läuft. Wo die Linie fehlt, lief er nicht. Der
+      laufende Zähler «seit du zuschaust» rechnet mit diesen Minutenzahlen hoch.</p><!--voll-->
+    <p><b>Ransomware und DDoS:</b> Erpresser-Gruppen nennen auf ihren Seiten die Firmen und Organisationen, die sie
+      erpressen. Gezählt wird nach Land und Tag der Entdeckung, letzte 30 Tage. Namen zeigt der Globus bewusst nicht. DDoS:
+      Welcher Anteil der DDoS-Angriffe auf Webseiten, die Cloudflare abgewehrt hat, ein Land traf. Als Land zählt das
+      Rechnungsland des Betreibers bei Cloudflare. Das erscheint nur mit einem eigenen Cloudflare-Token.</p><!--/voll-->
+    <p><b>Herkunft heisst nicht Täter:</b> Die Adresse gehört oft einem gekaperten Gerät oder einem gemieteten Server.
+      Darum liegen Länder mit vielen Rechenzentren vorn. Wer gezielt angreift, etwa staatliche Gruppen, nimmt fast immer
+      solche fremden Server und erscheint dann dort, nicht im eigenen Land.</p>
+    <p><b>Tag und Nacht:</b> Wo die Kugel heller ist, ist gerade Tag. Die Grenze wandert mit der Sonne, jede Stunde um
+      15 Längengrade. Auf der Nachtseite leuchtet es, wo viele Internet-Adressen stehen, berechnet aus den Ortsdaten. Ein
+      Satellitenbild ist es nicht. Es sieht trotzdem ähnlich aus, weil beides den Städten folgt. Sonne, Dämmerung und
+      Luftschicht sind aus dem echten Sonnenstand gerechnet, die Luft ist rund sechsmal zu dick gezeichnet, sonst sähe man
+      sie nicht.</p>
+    <p><b>Himmel:</b> Die Sonne, die Milchstrasse, die 139 hellsten Sterne und einige Nebel, Galaxien und Sternhaufen stehen
+      dort, wo sie wirklich sind. Die schwachen Sterne sind Zierde. Mond und Planeten sind viel zu gross und gleichmässig
+      verteilt, sonst sähe man fast nie einen. Reihenfolge, Entfernung und Beleuchtung stimmen, der Mond zeigt also seine
+      Phase von heute. Mit der Maus darüberfahren zeigt, was es ist.</p>
+    <p id="info-bloecke"></p><!--voll-->
+
+    <div id="info-sensor" hidden>
+      <h3>Dein Sensor</h3>
+      <p>Ein Lockvogel auf diesem Rechner. Er tut so, als liefe dort ein Server, führt aber nichts aus und legt nach ein paar
+        Sekunden auf. Er merkt sich die Adresse, den Port und je nach Dienst das Programm, den Benutzernamen oder den Pfad,
+        nie ein Passwort. Jeder Versuch erscheint sofort: aus dem Internet als Bogen mit Einschlag, aus deinem eigenen Netz als
+        Einschlag ohne Bogen.</p>
+      <p>Selbst ausprobieren, in der Eingabeaufforderung:</p>
+      <ul id="sensor-befehle" class="befehle"></ul>
+      <p id="sensor-wo" class="klein"></p>
+    </div><!--/voll-->
+
+    <h3>Quellen</h3>
+    <ul id="quellen"></ul>
+    <p class="klein">Meldet eine Quelle einen Fehler oder liefert sie länger nichts Neues, steht das auch ganz unten auf der
+      Hauptseite, mit der Uhrzeit der letzten Daten. Der Globus zeigt so lange die alten.</p>
+    <p class="klein">Angriffe mit Ziel: Sicherheitstacho der Deutschen Telekom, nur privat gezeigt.<!--voll--> Telnet und SSH: dataplane.org,
+      nur für private, nicht kommerzielle Nutzung.<!--/voll--> SANS: SANS Technology Institute, Internet Storm Center, CC BY-NC-SA 4.0. Ortsdaten: DB-IP Lite, CC BY 4.0,
+      auf dem Server gespeichert; keine Angreifer-Adresse wird dafür verschickt. EPSS: FIRST.org. Sichtungen: CIRCL
+      Vulnerability-Lookup, darin OffSeq (CC BY 4.0) und Shadowserver.<!--voll--> Ransomware: <a href="https://www.ransomware.live/"
+      target="_blank" rel="noopener noreferrer">Source: Ransomware.live</a>, nur für private, nicht kommerzielle Nutzung.
+      DDoS: Cloudflare Radar, CC BY-NC 4.0.<!--/voll--> Umrisse: Natural Earth. Schrift: B612, OFL.<!--freunde: Gezeigt wird eine
+      Auswahl, zusammengefasst und gekürzt. Die Lizenzen im Wortlaut:
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>,
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.--></p>
+
+    <h3>Tasten</h3>
+    <dl class="tasten">
+      <div><dt>Leertaste</dt><dd>anhalten</dd></div>
+      <div><dt>Pfeiltasten</dt><dd>drehen</dd></div>
+      <div><dt>+ und −</dt><dd>Zoom</dd></div>
+      <div><dt>L, Z</dt><dd>Live, Zeitraffer</dd></div>
+      <div><dt>D</dt><dd>Drehung und Rundflug</dd></div>
+      <div><dt>B</dt><dd>Weniger Bewegung</dd></div>
+      <div><dt>S</dt><dd>Säulen</dd></div>
+      <div><dt>W</dt><dd>flache Weltkarte</dd></div>
+      <div><dt>M</dt><dd>mitfliegen</dd></div>
+      <div><dt>T</dt><dd>Ton</dd></div>
+      <div><dt>K</dt><dd>nur Globus</dd></div>
+      <div><dt>F</dt><dd>Vollbild</dd></div>
+      <div><dt>Esc</dt><dd>Mitflug oder Rundflug beenden, Land, Art, Kontinent abwählen, dann Spalten zurück</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+</body>
+</html>

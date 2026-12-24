@@ -1,0 +1,38 @@
+name: Bug Report
+description: Etwas funktioniert nicht wie erwartet.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte keine Tokens, keine echten Angreifer-Adressen und keine eigenen Zugangsdaten einfügen. Sicherheitslücken bitte nicht hier, sondern [privat melden](https://github.com/kaldox/angriffsglobus/security/advisories/new).
+  - type: textarea
+    id: description
+    attributes:
+      label: Was passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Schritte zum Reproduzieren
+      description: Passiert es auch mit den Beispieldaten (python werkzeug/beispiel.py)?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Umgebung (OS, Docker oder Python, Browser, Grafikkarte, Version)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Fehlermeldungen
+      render: shell

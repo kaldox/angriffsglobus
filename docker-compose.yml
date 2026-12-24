@@ -1,0 +1,40 @@
+# Angriffsglobus – 3D-Globus mit echten Angriffsdaten.
+# Vor dem ersten Start einmal die Ortsdaten holen:  python3 werkzeug/ortsdaten_laden.py
+#
+# Nie offen ins Internet stellen: Mehrere Quellen erlauben nur die private Anzeige (siehe README, «Datenquellen»), und die Seite hat
+# keine Anmeldung. Darum lauscht sie ohne eigene Einstellung nur auf diesem Rechner (127.0.0.1).
+#
+# Was sich einstellen lässt, steht in .env.example. Neben dieser Datei liegen, nicht im Repo:
+#   ortsdaten/  Ort und Netz zu einer IP (DB-IP Lite). Neuer Stand: Skript noch einmal starten, dann den Container neu starten
+#   stand/      zuletzt geladene Daten, damit nach einem Neustart sofort etwas zu sehen ist
+#   geheim/     freiwillig: cloudflare-token.txt. Ohne sie fehlen nur die DDoS-Angaben von Cloudflare
+name: angriffsglobus
+services:
+  angriffsglobus:
+    build: .
+    image: angriffsglobus:latest
+    container_name: angriffsglobus
+    restart: unless-stopped
+    ports:
+      - "${GLOBUS_BIND:-127.0.0.1}:${GLOBUS_PORT:-8096}:8096"
+    user: "${GLOBUS_UID:-1000}:${GLOBUS_GID:-1000}"
+    environment:
+      TZ: ${TZ:-Europe/Zurich}
+      GEO_ORDNER: /geo
+      ABLAGE: /stand
+      KONTAKT: ${KONTAKT:-}
+      FREUNDE: ${FREUNDE:-}
+      CLOUDFLARE_TOKEN_DATEI: /geheim/cloudflare-token.txt
+    volumes:
+      - ./ortsdaten:/geo:ro
+      - ./stand:/stand
+      - ./geheim:/geheim:ro
+    # Der Container darf so wenig wie möglich: nichts schreiben ausser nach /stand, keine Sonderrechte, begrenzter Speicher
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    pids_limit: 100
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

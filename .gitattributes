@@ -1,0 +1,6 @@
+# Überall dieselben Bytes, auch bei einem Checkout auf Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.bin binary
+*.woff2 binary
