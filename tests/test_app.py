@@ -115,25 +115,25 @@ class Netz:
         self.opfer = [("CH", 2), ("CH", 10), ("US", 5), ("", 3), ("US", 40)]  # Land, vor wie vielen Tagen veröffentlicht
 
     def __call__(self, request):
-        url = str(request.url)
+        url, wirt = str(request.url), request.url.host
         self.anfragen.append((url, dict(request.headers)))
         for teil, antwort in self.kaputt.items():
             if teil in url:
                 if isinstance(antwort, Exception):
                     raise antwort
                 return antwort
-        if "getlast" in url:
+        if wirt == "api.blocklist.de":
             return httpx.Response(200, text="\n".join(self.neu.get(request.url.params.get("service", ""), [])))
-        if "lists.blocklist" in url:
+        if wirt == "lists.blocklist.de":
             name = url.rsplit("/", 1)[1][:-4]
             if request.headers.get("if-none-match") == f'"{name}"':
                 return httpx.Response(304)
             return httpx.Response(200, text="\n".join(self.listen.get(name, [])), headers={"etag": f'"{name}"'})
-        if "sicherheitstacho" in url:
+        if wirt == "api.sicherheitstacho.eu":
             if "retrieveAlertStats" in url:
                 return httpx.Response(200, json={"AlertsLast24Hours": 118541213, "AlertsLastHour": 4523138, "AlertsLastMinute": 65604})
             return httpx.Response(200, json={"alerts": self.tacho[request.url.params["ci"]]})
-        if "dataplane.org" in url:
+        if wirt == "dataplane.org":
             name = url.rsplit("/", 1)[1][:-4]
             if request.headers.get("if-none-match") == f'"{name}"':
                 return httpx.Response(304)
@@ -141,19 +141,19 @@ class Netz:
                 f"174 | COGENT-174 - Cogent | {ip} | {datetime.fromtimestamp(t, timezone.utc):%Y-%m-%d %H:%M:%S} | {name}"
                 for ip, t in self.dataplane[name]]
             return httpx.Response(200, text="\n".join(zeilen), headers={"etag": f'"{name}"'})
-        if "isc.sans.edu/feeds/trends.json" in url:
+        if wirt == "isc.sans.edu" and request.url.path == "/feeds/trends.json":
             return httpx.Response(200, json=TRENDS)
-        if "isc.sans.edu" in url:
+        if wirt == "isc.sans.edu":
             return httpx.Response(200, json=SANS[url.split("/api/")[1].split("/")[0].split("?")[0]])
-        if "api.first.org" in url:
+        if wirt == "api.first.org":
             cves = request.url.params["cve"].split(",")
             return httpx.Response(200, json={"status": "OK", "total": len(cves), "data": [
                 {"cve": c, "epss": "0.94358" if c == "CVE-2021-44228" else "0.1", "percentile": "0.99961" if c == "CVE-2021-44228" else "0.5",
                  "date": "2026-12-19"} for c in cves if c != "CVE-2016-20016"]})  # die kennt EPSS nicht
-        if "vulnerability.circl.lu" in url:
+        if wirt == "vulnerability.circl.lu":
             seite = int(request.url.params["page"])
             return httpx.Response(200, json={"metadata": {"count": 1500, "page": seite, "per_page": 1000}, "data": CIRCL if seite == 1 else []})
-        if "api.ransomware.live" in url:
+        if wirt == "api.ransomware.live":
             jahr, monat = map(int, url.rsplit("/", 2)[1:])
             zeilen = []
             for i, (land, tage) in enumerate(self.opfer):
@@ -162,7 +162,7 @@ class Netz:
                     zeilen.append({"victim": f"Opfer {i} AG", "country": land, "discovered": wann.isoformat(),
                                    "description": "vertraulich", "group": "gruppe", "domain": f"opfer{i}.example"})
             return httpx.Response(200, json=zeilen)
-        if "api.cloudflare.com" in url:
+        if wirt == "api.cloudflare.com":
             if request.headers.get("authorization") != f"Bearer {TOKEN}":
                 return httpx.Response(403, json={"success": False, "errors": [{"code": 10000, "message": "Authentication error"}]})
             return httpx.Response(200, json=RADAR["ziele" if "locations/target" in url else "herkunft"])
@@ -1207,4 +1207,4 @@ def test_volle_version_ohne_freunde_zusatz(web):
     assert {"ransomware", "radar", "heimat"} <= set(web.get("/api/lage").json()) and "sensor" in web.get("/api/strom").json()
     assert web.get("/api/lage").json()["arten"] == list(q.BIT) and len(a.app.state.aufgaben) == 9
     seite = web.get("/").text
-    assert "Für Freunde" not in seite and "dataplane.org" in seite and "Ransomware.live" in seite and "Dein Sensor" in seite
+    assert "Für Freunde" not in seite and 'href="https://dataplane.org/"' in seite and "Ransomware.live" in seite and "Dein Sensor" in seite
