@@ -155,6 +155,24 @@ Without Docker, the same names work as environment variables (except `GLOBUS_BIN
 
 > **Never expose it to the internet.** The page has no login on purpose, and several sources only allow private display (see [Data sources](#data-sources)). For access on the go, use a VPN, or put a reverse proxy with HTTPS and a password in front of it.
 
+### Behind a reverse proxy (optional)
+
+If your proxy runs in Docker itself, such as Nginx Proxy Manager, the globe needs no open port. Instead it joins the network of the proxy, with a separate file `docker-compose.override.yml`:
+
+```yaml
+services:
+  angriffsglobus:
+    ports: !reset []
+    networks: [proxy]
+
+networks:
+  proxy:
+    external: true
+    name: npm_default          # the name on your machine: docker network ls
+```
+
+The entry in the proxy then points to `http://angriffsglobus:8096`. The page does not need WebSockets.
+
 ### Cloudflare Radar (optional)
 
 Shows which share of the DDoS attacks on websites mitigated by Cloudflare hit a country. It needs your own free Cloudflare account and a token with only the permission **Account › Radar › Read**. Put it as the only line into `geheim/cloudflare-token.txt`:
